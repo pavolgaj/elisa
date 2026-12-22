@@ -125,7 +125,7 @@ def fit_lc_summary_with_error_propagation(fit_instance, path, percentiles, dimen
 
     # evaluating posterior distribution of each binary parameter
     calculated_percentiles[:, full_chain_mask] = np.percentile(full_chain[:, full_chain_mask], percentiles, axis=0)
-    full_chain_results = np.row_stack((calculated_percentiles[1, :],
+    full_chain_results = np.vstack((calculated_percentiles[1, :],
                                        calculated_percentiles[1, :] - calculated_percentiles[0, :],
                                        calculated_percentiles[2, :] - calculated_percentiles[1, :]))
 
@@ -716,7 +716,7 @@ def fit_rv_summary_with_error_propagation(fit_instance, path, percentiles):
     calculated_percentiles[:] = np.nan
     full_chain_mask = (~np.isnan(full_chain)).any(axis=0)
     calculated_percentiles[:, full_chain_mask] = np.percentile(full_chain[:, full_chain_mask], percentiles, axis=0)
-    full_chain_results = np.row_stack((calculated_percentiles[1, :],
+    full_chain_results = np.vstack((calculated_percentiles[1, :],
                                        calculated_percentiles[1, :] - calculated_percentiles[0, :],
                                        calculated_percentiles[2, :] - calculated_percentiles[1, :]))
 
@@ -810,7 +810,7 @@ def _manage_chain_evaluation(renormalized_chain, eval_function, *args):
         pool.close()
         pool.join()
         result = [r.get() for r in result]
-        return np.row_stack(result)
+        return np.vstack(result)
     else:
         args += (renormalized_chain,)
         return eval_function(*args)
